@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title Sistema Financeiro - DTOs
+class CategoriaCustoDTO {
+ - id : int
+ - descricao : String
+}
+class InstituicaoDTO {
+ - id : int
+ - nome : String
+ - cidade : String
+ - cnpj : String
+ - telefone : String
+}
+class PendenciaDTO {
+ - id : int
+ - dataCriacao : LocalDate
+ - dataPagamento : LocalDate
+ - dataVencimento : LocalDate
+ - descricao : String
+ - valor : BigDecimal
+}
+class ContaDTO {
+ - id : int
+ - banco : String
+ - agencia : String
+ - conta : String
+ - status : boolean
+}
+class RateioDTO {
+ - id : int
+ - valor : BigDecimal
+}
+class ResultadoRelatorioDTO {
+ - colunas : String[]
+ - linhas : List<Object[]>
+}
+PendenciaDTO "0..*" -up-> "1" CategoriaCustoDTO : categoria
+ContaDTO "0..*" -up-> "1" InstituicaoDTO : instituicao
+RateioDTO "0..*" -up-> "1" PendenciaDTO : pendencia
+RateioDTO "0..*" -up-> "1" ContaDTO : conta
+CategoriaCustoDTO -[hidden]right- InstituicaoDTO
+PendenciaDTO -[hidden]right- ContaDTO
+legend bottom
+ Construtores, getters e setters omitidos para legibilidade.
+ As referencias entre DTOs sao representadas pelas associacoes.
+endlegend
+@enduml

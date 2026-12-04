@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title Sistema Financeiro - Relatorios
+class RelatorioBO {
+ + gerarRelatorio(tipo : int, a : LocalDate, b : LocalDate) : ResultadoRelatorioDTO
+}
+abstract class RelatorioFinanceiro {
+ # dataInicio : LocalDate
+ # dataFim : LocalDate
+ # dataGeracao : LocalDate
+ {abstract} + gerarRelatorio() : ResultadoRelatorioDTO
+}
+class RelatorioGastos {
+ - periodo : String
+}
+class RelatorioPagamentos {
+ - noPrazo : boolean
+}
+class RelatorioCustos {
+ - porConta : boolean
+}
+class RelatorioCategorias
+class RelatorioRateios
+class RelatorioDAO
+class ResultadoRelatorioDTO
+RelatorioBO ..> RelatorioFinanceiro
+RelatorioFinanceiro --> RelatorioDAO
+RelatorioDAO ..> ResultadoRelatorioDTO
+RelatorioGastos -up-|> RelatorioFinanceiro
+RelatorioPagamentos -up-|> RelatorioFinanceiro
+RelatorioCustos -up-|> RelatorioFinanceiro
+RelatorioCategorias -up-|> RelatorioFinanceiro
+RelatorioRateios -up-|> RelatorioFinanceiro
+legend bottom
+ Cada subclasse sobrescreve gerarRelatorio().
+ O DAO concentra as consultas SQL.
+endlegend
+@enduml

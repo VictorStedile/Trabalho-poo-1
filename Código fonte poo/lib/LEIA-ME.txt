@@ -1,0 +1,1 @@
+Copie o MySQL Connector/J que voce baixou para esta pasta e renomeie o arquivo JAR para mysql-connector-j.jar. O driver nao acompanha este projeto.

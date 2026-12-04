@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+hide circle
+ title Sistema Financeiro - Arquitetura em camadas
+class Main
+class TelaPrincipal
+package "BO - regras de negocio" {
+ class FinanceiroBO {
+  + salvar(x : PendenciaDTO) : void
+  + salvarRateios(p : PendenciaDTO, novos : List<RateioDTO>) : void
+  + verificarSituacao(p : PendenciaDTO) : String
+ }
+ class RelatorioBO {
+  + gerarRelatorio(tipo : int, a : LocalDate, b : LocalDate) : ResultadoRelatorioDTO
+ }
+}
+package "Relatorios - polimorfismo" as REL {
+ abstract class RelatorioFinanceiro
+}
+package "DAO - persistencia" {
+ class FinanceiroDAO
+ class RelatorioDAO
+}
+class Conexao
+package "DTO - transporte de dados" as DTO {
+ class PendenciaDTO
+ class ResultadoRelatorioDTO
+}
+Main ..> TelaPrincipal
+TelaPrincipal --> FinanceiroBO
+TelaPrincipal --> RelatorioBO
+FinanceiroBO --> FinanceiroDAO
+RelatorioBO ..> RelatorioFinanceiro
+RelatorioFinanceiro --> RelatorioDAO
+FinanceiroDAO ..> Conexao
+RelatorioDAO ..> Conexao
+FinanceiroDAO ..> PendenciaDTO
+RelatorioDAO ..> ResultadoRelatorioDTO
+legend bottom
+ Visao de arquitetura: DTOs e subclasses detalhados nos diagramas separados.
+endlegend
+@enduml
